@@ -20,7 +20,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0f151c" };
 
 // Runs before first paint: the opening belongs to the main page; skip it on other pages, repeat views, deep links and reduced motion.
-const opening = `try{if(sessionStorage.getItem('opened')||location.pathname!=='/'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.opening='done'}catch(e){}`;
+// Netlify also adds a comment and blank lines to the head, which make React throw the page away and rebuild it; take them out first.
+const opening = `for(const n of [...document.head.childNodes])if(n.nodeType===3||n.nodeType===8&&n.data.includes('Netlify'))n.remove();try{if(sessionStorage.getItem('opened')||location.pathname!=='/'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.opening='done'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

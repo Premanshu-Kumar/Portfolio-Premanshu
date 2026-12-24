@@ -48,6 +48,10 @@ export default function Opening() {
 
   useEffect(() => {
     const html = document.documentElement, page = document.getElementById("page");
+    // decided before first paint in layout.tsx; decided again here in case the page was rebuilt since
+    let seen = false;
+    try { seen = !!sessionStorage.getItem("opened"); } catch {}
+    if (visit === 0 && (seen || location.pathname !== "/" || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches)) html.dataset.opening = "done";
     if (html.dataset.opening === "done") { setStage("done"); return; }
     root.current!.dataset.live = "true";
     html.dataset.covered = "true"; // the sky behind rests until it can be seen

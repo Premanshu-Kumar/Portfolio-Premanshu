@@ -1,0 +1,50 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# project pages from the previous site. Listed one by one: a wildcard would also catch the page data under /work/
+[[redirects]]
+  from = "/work/astra"
+  to = "/work#case-astra"
+  status = 301
+
+[[redirects]]
+  from = "/work/airlytics"
+  to = "/work#case-airlytics"
+  status = 301
+
+[[redirects]]
+  from = "/work/arbiter"
+  to = "/work#case-arbiter"
+  status = 301
+
+[[redirects]]
+  from = "/work/revenue-recovery"
+  to = "/work#case-revenue-recovery"
+  status = 301
+
+[[redirects]]
+  from = "/work/cognexa"
+  to = "/work#case-cognexa"
+  status = 301
+
+[[redirects]]
+  from = "/work/oncopath"
+  to = "/work#case-oncopath"
+  status = 301
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
