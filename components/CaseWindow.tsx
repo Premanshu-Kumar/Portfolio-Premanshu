@@ -1,5 +1,6 @@
 "use client";
 
+import Team from "./Team";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/data";
 import Figure from "./Figures";
@@ -76,6 +77,7 @@ export default function CaseWindow() {
           <header>
             <h2 id="case-title">{p.title}</h2>
             <p className="lead">{p.summary}</p>
+            <Team team={p.team} />
             <div className="actions">
               <a className="button" href={p.repo} target="_blank" rel="noreferrer">Check the code</a>
               {p.live && <a className="button quiet" href={p.live.href} target="_blank" rel="noreferrer">{p.live.label}</a>}
@@ -87,9 +89,9 @@ export default function CaseWindow() {
           <Figure slug={p.slug} />
           <div className="case-text">
             {part("The problem", p.problem)}
-            {part("What I built", p.built)}
+            {part(p.team ? "What we built" : "What I built", p.built)}
             {part("What happened", p.happened)}
-            {part("What I’d fix", p.fix)}
+            {part(p.team ? "What we’d fix" : "What I’d fix", p.fix)}
           </div>
           <p className="case-stack"><strong>{p.field}.</strong> Built with {p.stack.join(", ")}.</p>
           <a className="case-next" href={`#case-${next.slug}`}><span>Next case</span>{next.name}: {next.title}</a>

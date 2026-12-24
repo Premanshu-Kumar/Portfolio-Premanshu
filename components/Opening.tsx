@@ -8,7 +8,7 @@ import { breatheFire } from "./DragonSky";
 const checks = [
   ["Checking projects", `${tally.projects} found`],
   ["Counting unseen examples", `${tally.unseen.toLocaleString("en-US")} scored`],
-  ["Comparing with baselines", "1 beat my model"],
+  ["Comparing with baselines", "1 beat the model"],
   ["Publishing weaknesses", `${tally.weaknesses} of ${tally.projects}`],
 ];
 

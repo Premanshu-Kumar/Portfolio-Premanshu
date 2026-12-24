@@ -19,6 +19,8 @@ export type Project = {
   summary: string;
   repo: string;
   live?: { label: string; href: string };
+  /** Set on work done with others: my part, and who else built it. */
+  team?: { part: string; people: { name: string; href?: string }[] };
   stats: { value: string; label: string }[];
   stack: string[];
   problem: string[];
@@ -37,7 +39,16 @@ export const projects: Project[] = [
     field: "Deep learning research",
     summary:
       "A research pipeline and web platform that classifies variable stars from NASA TESS brightness measurements.",
-    repo: gh + "ASTRA",
+    repo: "https://github.com/yeshika-02/ASTRA",
+    team: {
+      part: "I worked on the data and the model.",
+      people: [
+        { name: "Soumyadeb Tripathy", href: "https://github.com/Rexy-5097" },
+        { name: "yeshika-02", href: "https://github.com/yeshika-02" },
+        { name: "Lakshya Agarwal" },
+        { name: "Arnav Singh" },
+      ],
+    },
     live: { label: "Open the platform", href: "https://astra-psi-vert.vercel.app" },
     stats: [
       { value: "78.2%", label: "correct on 142 unseen stars" },
@@ -54,7 +65,7 @@ export const projects: Project[] = [
     ],
     happened: [
       "The production model classified 111 of 142 held-out stars correctly. It is strong on RR Lyrae stars (F1 0.94) and eclipsing binaries (0.91), and weak on solar-like stars (0.52).",
-      "When I tested it against simple baselines, a random forest using only period, amplitude and signal strength scored 86.6% on the same stars.",
+      "Tested against simple baselines, a random forest using only period, amplitude and signal strength scored 86.6% on the same stars.",
     ],
     fix: [
       "That baseline is the most useful result in the project. It suggests the labels are tangled up with how each star was catalogued, so the headline accuracy needs re-evaluating. The audit and the plan to fix it are published in the repository.",
@@ -212,7 +223,7 @@ export const projects: Project[] = [
 export const fields: { name: string; text: string; proof: string[] }[] = [
   { name: "Data science", text: "I clean raw data, explore it and test what it says, mostly in Python and SQL, with Power BI when the answer needs to reach people who don’t write code.", proof: ["airlytics", "astra"] },
   { name: "AI and machine learning", text: "I train and test models, from random forests to deep networks, and build AI agents that work within clear limits.", proof: ["oncopath", "arbiter"] },
-  { name: "Full stack", text: "I turn models into things people can use, with React and Next.js in front and FastAPI or Flask behind.", proof: ["revenue-recovery", "astra"] },
+  { name: "Full stack", text: "I turn models into things people can use, with React and Next.js in front and FastAPI or Flask behind.", proof: ["revenue-recovery", "airlytics"] },
   { name: "Digital marketing", text: "I work across SEO, social media, ads and content to help the right people find a product. I treat a campaign like any other data problem: measure it, compare it, improve it.", proof: [] },
 ];
 

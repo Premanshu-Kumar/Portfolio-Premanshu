@@ -250,6 +250,8 @@ html[data-opening="done"] .opening { display: none; }
 .case-bar button:hover { color: var(--glow); }
 .case-body { padding: clamp(1.75rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.25rem); }
 .case-body h2 { font-size: clamp(1.9rem, 4vw, 3.1rem); max-width: 22ch; }
+.team { max-width: 60ch; margin: 0 0 1.5rem; color: #c6d0da; }
+.team strong { color: #ece6d9; }
 .lead { font-size: 1.3rem; line-height: 1.45; color: #c6d0da; margin: 1rem 0 1.5rem; }
 .case-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; }
 .case-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.4rem; }

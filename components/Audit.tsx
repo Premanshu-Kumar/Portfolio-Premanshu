@@ -1,5 +1,6 @@
 "use client";
 
+import Team from "./Team";
 import { useEffect, useRef, useState } from "react";
 import { audit, EMBLEM, person, projects, tally } from "@/lib/data";
 
@@ -7,7 +8,7 @@ import { audit, EMBLEM, person, projects, tally } from "@/lib/data";
 export function ResultsStrip() {
   const [paused, setPaused] = useState(false);
   const items = projects.flatMap((p) => p.stats.slice(0, 2).map((s) => ({ ...s, slug: p.slug, name: p.name, against: false })));
-  items.splice(2, 0, { value: "86.6%", label: "from a simple baseline that beat my model", slug: "astra", name: "ASTRA", against: true });
+  items.splice(2, 0, { value: "86.6%", label: "from a simple baseline that beat our model", slug: "astra", name: "ASTRA", against: true });
   const run = (copy: boolean) => (
     <ul aria-hidden={copy || undefined}>
       {items.map((s) => (
@@ -67,7 +68,7 @@ export function AuditCases() {
           <article key={p.slug} id={`audit-${p.slug}`} data-slug={p.slug} data-lit aria-labelledby={`audit-${p.slug}-name`}>
             <header>
               <h3 id={`audit-${p.slug}-name`}>{p.name}</h3>
-              <p>{p.title}</p>
+              <p>{p.title}</p><Team team={p.team} />
             </header>
             <div className="audit-text">
               <section><h4>The problem</h4><p>{p.problem[0]}</p></section>
