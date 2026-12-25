@@ -61,11 +61,11 @@ function Oncopath() {
 
 function Arbiter() {
   const steps = [
-    ["Plan", "Jev, the decision engine, picks SQL or Python and a chart"],
-    ["Write code", "A local model writes the code and nothing else"],
-    ["Run", "A sandbox runs it, with a safety check and a time limit"],
-    ["Judge", "Jev accepts it, retries, switches method or rejects it"],
-    ["Report", "The report agent states the method and whether it passed"],
+    ["Plan", "Jev, or built-in rules, picks SQL or Python and a chart"],
+    ["Write code", "A local model writes the SQL or Python"],
+    ["Run", "It runs with no file access, after a safety check and with a time limit"],
+    ["Judge", "The result is accepted, retried, sent to the other method or rejected"],
+    ["Report", "A summary with a number that isn’t in the result is replaced"],
   ];
   return (
     <figure>

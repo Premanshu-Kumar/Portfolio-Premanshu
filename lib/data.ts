@@ -106,26 +106,30 @@ export const projects: Project[] = [
     title: "Ask a spreadsheet a question",
     field: "AI agents",
     summary:
-      "A local-first data analyst that plans, writes, runs and checks its own code to answer questions in plain English.",
+      "A data analyst that answers plain-English questions about a CSV or Excel file, and shows how it got each answer. Use it online, on your own computer or inside Excel.",
     repo: gh + "Arbiter",
+    live: { label: "Try it live", href: "https://askarbiter.vercel.app" },
     stats: [
-      { value: "Local", label: "models, so the data stays on your machine" },
-      { value: "2", label: "languages it can write: SQL and Python" },
-      { value: "4", label: "verdicts: accept, retry, switch, reject" },
+      { value: "4", label: "ways to use it: online, a website on your PC, Excel and Streamlit" },
+      { value: "8 of 8", label: "results correct in a small check with known answers" },
+      { value: "19 s", label: "per question on average with a small local model, down from about 40" },
     ],
-    stack: ["Python", "LangGraph", "Ollama", "DuckDB", "Pandas", "Plotly", "Streamlit", "SQL"],
+    stack: ["Python", "LangGraph", "Ollama", "DuckDB", "Pandas", "Plotly", "FastAPI", "React", "TypeScript", "Office.js", "Streamlit", "SQL"],
     problem: [
       "Language models can write analysis code, but they also write code that fails or answers the wrong question. Sending private spreadsheets to a hosted model is often not an option either.",
     ],
     built: [
-      "A LangGraph workflow that separates deciding from generating. A small decision engine, Jev, chooses SQL or Python, picks the chart and judges the result. A local model running in Ollama only writes the code and the report.",
-      "Generated code passes a safety check, then runs in a sandbox with a time limit.",
+      "A LangGraph workflow that separates deciding from generating. A small decision engine, Jev, chooses SQL or Python, picks the chart and judges the result, with built-in rules when Jev isn’t set up. A local model running in Ollama writes the code and the summary.",
+      "Generated code passes a safety check, can’t open files, and has a time limit. When it fails, the error goes back to the model, with a limited number of retries.",
+      "You can open it as a React website or as a pane inside desktop Excel, where answers go to a new sheet. The public demo saves nothing and uses built-in rules instead of an AI model, so simple questions work best there.",
     ],
     happened: [
-      "When code fails, the error goes back to the model with a limited number of retries. The final report includes the method and whether the result passed validation.",
+      "Testing with a real model turned up a serious fault. The result tables were right, but the written summary invented numbers: it said 250 people had joined when the table said 27.",
+      "Now a summary with a number that isn’t in the result is replaced by the computed answer, and the key insights are calculated instead of written by the model. In the same eight questions, no invented numbers were left.",
     ],
     fix: [
-      "The repository has a script for comparing the decision engine with a language model, but no published results yet. Measuring that properly is the next step.",
+      "The number check can’t catch wrong wording, and eight questions on one small dataset is a small test. The decision engine still has no published comparison with a language model.",
+      "Generated Python runs inside the app itself, with restrictions. That isn’t a hard security boundary, so stronger isolation is worth adding.",
     ],
   },
   {
@@ -164,27 +168,29 @@ export const projects: Project[] = [
     title: "Answers from your own documents",
     field: "Retrieval and language models",
     summary:
-      "A question-answering service that finds the right passages in your files, answers from those alone, and names its sources.",
+      "A chat app for PDF, Word and text files. It answers from your documents, checks the answer against them, and highlights the sentence it came from.",
     repo: gh + "Cognexa",
     stats: [
-      { value: "1,000", label: "characters in each passage, at most" },
-      { value: "200", label: "characters of overlap, so ideas aren’t cut in half" },
-      { value: "5", label: "passages behind each answer" },
+      { value: "93%", label: "of 30 held-out questions found the right page in the top 5" },
+      { value: "19 of 20", label: "answers by a real AI model were right, checked by hand" },
+      { value: "48 of 48", label: "test answers judged correctly by the checking step" },
     ],
-    stack: ["Python", "Flask", "ChromaDB", "LangChain"],
+    stack: ["Python", "Flask", "ChromaDB", "LangChain", "React", "JavaScript", "SQLite", "Docker"],
     problem: [
       "A general chatbot hasn’t read your documents, and it may invent an answer instead of saying so. I wanted answers that come from a known set of files and can be checked.",
     ],
     built: [
-      "Cognexa reads PDF, Word and text files, cleans them and splits them into overlapping passages. A sentence-embedding model running locally turns each passage into numbers, and ChromaDB finds the ones closest to a question.",
-      "Those passages go to a language model from OpenAI or Groq with strict instructions: use only this text, and say so when it isn’t enough. The reply comes back with its source files.",
+      "Every question goes through three steps: Judge, Execute and Verify. Judge decides whether it needs an answer, a summary or a comparison. Execute finds the right passages and has a language model from OpenAI or Groq write from them. Verify compares each statement and figure with those passages.",
+      "Search works by meaning and by exact words, then a second model puts the best passages first. An answer that fails the check is rewritten once. If it fails again, Cognexa says so instead of showing it.",
+      "The React chat page shows answers as they are written, with the supporting sentence highlighted. It has accounts, private chats and daily limits, and runs with Docker.",
     ],
     happened: [
-      "Upload, search and chat all work through a Flask API, with conversation history and automated tests. Without an API key it still runs and returns the passages it found.",
+      "I tested search with 153 questions about 24 pages of sample HR policies. On the 30 questions never used for tuning, the right page came first 80% of the time, against 70% with search by meaning alone.",
+      "Of 20 answers by a real AI model, 19 were right, including all four where it should say it doesn’t know. The other one missed the page it needed.",
     ],
     fix: [
-      "The filter for weak matches is off by default, so a loosely related passage can still reach the model. I also haven’t measured answer quality yet.",
-      "Next on the plan is an orchestration layer, Jev, that decides whether a question needs search, a summary or a comparison. That and the React front end are still to be built.",
+      "Twenty answers and 48 short, clear-cut checks are small tests, so expect more mistakes in real use. A test of the AI’s answers to all 153 questions is under way.",
+      "Search is weakest on everyday wording that shares few words with the document: there, the right page came first 69% of the time.",
     ],
   },
   {
@@ -245,7 +251,7 @@ export const tech: { group: string; items: Tech[] }[] = [
     { name: "JavaScript", icon: "javascript" }, { name: "TypeScript", icon: "typescript" } ] },
   { group: "Data", items: [
     { name: "Pandas", icon: "pandas", mono: true }, { name: "NumPy", icon: "numpy" },
-    { name: "DuckDB", icon: "duckdb", mono: true }, { name: "ChromaDB" } ] },
+    { name: "DuckDB", icon: "duckdb", mono: true }, { name: "ChromaDB" }, { name: "SQLite" } ] },
   { group: "Machine learning", items: [
     { name: "scikit-learn", icon: "scikitlearn" }, { name: "PyTorch", icon: "pytorch" },
     { name: "TensorFlow", icon: "tensorflow" }, { name: "XGBoost" }, { name: "SHAP" },
@@ -257,7 +263,7 @@ export const tech: { group: string; items: Tech[] }[] = [
     { name: "FastAPI", icon: "fastapi" }, { name: "Flask", icon: "flask", mono: true },
     { name: "Streamlit", icon: "streamlit" }, { name: "LangGraph", icon: "langgraph", mono: true },
     { name: "LangChain", icon: "langchain", mono: true }, { name: "React", icon: "react" },
-    { name: "Next.js", icon: "nextjs" }, { name: "Docker", icon: "docker" } ] },
+    { name: "Next.js", icon: "nextjs" }, { name: "Office.js" }, { name: "Docker", icon: "docker" } ] },
 ];
 
 /** For each project: the rule its design protects, and its weakest point. */
@@ -272,15 +278,15 @@ export const audit: Record<string, { rule: string; weakness: string }> = {
   },
   arbiter: {
     rule: "The model that writes the code never decides whether the result is right.",
-    weakness: "The decision engine has no published benchmark yet.",
+    weakness: "Its number check can’t catch wrong wording, and the decision engine has no published benchmark yet.",
   },
   "revenue-recovery": {
     rule: "The agent never has the last word. Fixed rules allow, block or escalate every action.",
     weakness: "Payments are simulated. No real money has been recovered.",
   },
   cognexa: {
-    rule: "Answer only from the passages found, and say so when they aren’t enough.",
-    weakness: "Answer quality hasn’t been measured yet, and the filter for weak matches is off by default.",
+    rule: "An answer that fails the check against your documents is never shown as verified.",
+    weakness: "Only 20 AI answers have been checked so far, and everyday wording can still miss the right page.",
   },
   oncopath: {
     rule: "Every prediction has to show where on the scan the network was looking.",
